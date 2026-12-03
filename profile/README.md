@@ -29,7 +29,6 @@ El producto parte de unas pocas decisiones que no admiten excepciones.
 
 | Decisión | Qué implica |
 | --- | --- |
-| **Solo Veri\*Factu** | No hay modo alternativo ni interruptor por factura: todo lo que se aprueba se registra. |
 | **Una organización, un obligado a expedir facturas** | Datos, numeración, certificados y cadenas de huellas separados por organización. |
 | **Borrador editable, factura aprobada inmutable** | Una factura aprobada no se edita: se anula o se rectifica. |
 | **El tratamiento fiscal se fija al emitir** | El impuesto, la clave de régimen y la calificación de cada línea salen de la definición del impuesto y quedan congelados en la factura. |
@@ -46,8 +45,8 @@ El producto parte de unas pocas decisiones que no admiten excepciones.
 
 | Repositorio | Qué es | Tecnología |
 | --- | --- | --- |
-| [`PaylexBackend`](https://github.com/Paylex-Invoicing/PaylexBackend) | API: facturación, Veri\*Factu, organizaciones y acceso | Java 21 · Spring Boot 3.5 · PostgreSQL 16 |
-| [`PaylexDashboard`](https://github.com/Paylex-Invoicing/PaylexDashboard) | Panel de control, en [app.paylex.es](https://app.paylex.es) | React 19 · TypeScript · Vite |
+| [`PaylexBackend`](https://github.com/Paylex-Invoicing/PaylexBackend) | API: facturación, Veri\*Factu, organizaciones y acceso | Java · Spring Boot · PostgreSQL |
+| [`PaylexDashboard`](https://github.com/Paylex-Invoicing/PaylexDashboard) | Panel de control, en [app.paylex.es](https://app.paylex.es) | React · TypeScript · Vite |
 | [`PaylexLanding`](https://github.com/Paylex-Invoicing/PaylexLanding) | Web pública y blog, en [paylex.es](https://paylex.es) | Astro · Tailwind CSS · Cloudflare Workers |
 | [`PaylexApp`](https://github.com/Paylex-Invoicing/PaylexApp) | App móvil, en desarrollo | Expo · React Native |
 | [`PaylexKnowledge`](https://github.com/Paylex-Invoicing/PaylexKnowledge) | Base de conocimiento: producto, arquitectura, operación y decisiones | Markdown |
