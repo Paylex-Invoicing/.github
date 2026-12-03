@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Paylex — banner del perfil de la organización</title>
+<style>
+  @font-face { font-family: Poppins; font-weight: 400; src: url(fonts/poppins-latin-400-normal.woff2) format("woff2"); }
+  @font-face { font-family: Poppins; font-weight: 500; src: url(fonts/poppins-latin-500-normal.woff2) format("woff2"); }
+  @font-face { font-family: Poppins; font-weight: 600; src: url(fonts/poppins-latin-600-normal.woff2) format("woff2"); }
+
+  :root {
+    --brand-primary: #341443;
+    --brand-indigo: #4F5FAA;
+    --brand-cyan: #72B4CB;
+    --logo-h: 60px;
+    --logo-w: calc(var(--logo-h) * 3916 / 930);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1280px; height: 400px; background: transparent; }
+  body { font-family: Poppins, sans-serif; -webkit-font-smoothing: antialiased; }
+
+  .banner {
+    position: relative; width: 1280px; height: 400px; overflow: hidden;
+    border-radius: 24px;
+    background: linear-gradient(120deg, var(--brand-primary) 0%, #3D1A52 42%, #454A93 100%);
+    color: #fff;
+  }
+  /* Retícula de la landing, muy tenue y desvanecida hacia la izquierda */
+  .grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
+    background-size: 40px 40px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 30%, #000 100%);
+            mask-image: linear-gradient(90deg, transparent 30%, #000 100%);
+  }
+  .glow {
+    position: absolute; right: -120px; top: -180px; width: 620px; height: 620px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(114,180,203,.34), rgba(114,180,203,0));
+  }
+
+  .copy { position: absolute; left: 72px; top: 0; bottom: 0; width: 560px; display: flex; flex-direction: column; justify-content: center; }
+
+  .logo { position: relative; width: var(--logo-w); height: var(--logo-h); margin-bottom: 30px; }
+  .logo .mark, .logo .word { position: absolute; inset: 0; }
+  .logo .mark { background: url(logo.png) left center / var(--logo-w) var(--logo-h) no-repeat; width: 26%; }
+  .logo .word {
+    background: #fff;
+    -webkit-mask: url(logo.png) left center / var(--logo-w) var(--logo-h) no-repeat;
+            mask: url(logo.png) left center / var(--logo-w) var(--logo-h) no-repeat;
+    clip-path: inset(0 0 0 28%);
+  }
+
+  h1 { font-size: 38px; line-height: 1.2; font-weight: 600; letter-spacing: -.012em; }
+  p.sub { margin-top: 16px; font-size: 19px; line-height: 1.5; font-weight: 400; color: rgba(255,255,255,.74); max-width: 540px; }
+
+  /* Cadena de registros: la huella de cada registro es la «anterior» del siguiente */
+  .chain {
+    position: absolute; left: 716px; right: 0; top: 0; bottom: 0; display: flex; align-items: center; gap: 26px;
+    /* El tercer registro se desvanece: la cadena continúa */
+    -webkit-mask-image: linear-gradient(90deg, #000 76%, transparent 99%);
+            mask-image: linear-gradient(90deg, #000 76%, transparent 99%);
+  }
+  .rec {
+    position: relative; flex: none; width: 214px; padding: 20px 20px 18px;
+    border-radius: 16px;
+    background: rgba(255,255,255,.075);
+    border: 1px solid rgba(255,255,255,.16);
+    box-shadow: 0 18px 40px rgba(18,6,26,.28);
+  }
+  .rec:nth-child(1) { opacity: .7; }
+  .rec .top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .rec .kicker { font-size: 10.5px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+  .rec .num { margin-top: 3px; font-size: 21px; font-weight: 600; letter-spacing: -.005em; }
+  .rec svg.qr { width: 42px; height: 42px; border-radius: 5px; background: #fff; padding: 4px; }
+  .rec dl { margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.13); display: grid; gap: 9px; }
+  .rec dt { font-size: 10.5px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.5); }
+  .rec dd { margin-top: 1px; font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace; font-size: 13.5px; letter-spacing: .02em; color: rgba(255,255,255,.82); }
+  .rec dd.hash { color: #9FD6E6; }
+  /* Eslabón entre registros */
+  .rec + .rec::before {
+    content: ""; position: absolute; left: -27px; top: 50%; width: 26px; height: 2px;
+    background: linear-gradient(90deg, rgba(159,214,230,.25), rgba(159,214,230,.9));
+  }
+</style>
+</head>
+<body>
+  <div class="banner">
+    <div class="grid"></div>
+    <div class="glow"></div>
+
+    <div class="copy">
+      <div class="logo" role="img" aria-label="Paylex"><div class="mark"></div><div class="word"></div></div>
+      <h1>Programa de facturación<br>con Veri*Factu para España</h1>
+      <p class="sub">Facturas, presupuestos, contactos y registros en una sola plataforma, pensada para autónomos y pymes.</p>
+    </div>
+
+    <div class="chain" aria-hidden="true">
+      <div class="rec" data-seed="41">
+        <div class="top"><div><div class="kicker">Registro</div><div class="num">F2600041</div></div><svg class="qr"></svg></div>
+        <dl><div><dt>Huella anterior</dt><dd>5B7E…0A93</dd></div><div><dt>Huella</dt><dd class="hash">9D04…77B2</dd></div></dl>
+      </div>
+      <div class="rec" data-seed="42">
+        <div class="top"><div><div class="kicker">Registro</div><div class="num">F2600042</div></div><svg class="qr"></svg></div>
+        <dl><div><dt>Huella anterior</dt><dd class="hash">9D04…77B2</dd></div><div><dt>Huella</dt><dd class="hash">3A9F…C21E</dd></div></dl>
+      </div>
+      <div class="rec" data-seed="43">
+        <div class="top"><div><div class="kicker">Registro</div><div class="num">F2600043</div></div><svg class="qr"></svg></div>
+        <dl><div><dt>Huella anterior</dt><dd class="hash">3A9F…C21E</dd></div><div><dt>Huella</dt><dd class="hash">E61B…4D08</dd></div></dl>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // QR decorativo (no codifica nada): tres localizadores y módulos deterministas por semilla.
+  const N = 21;
+  for (const svg of document.querySelectorAll("svg.qr")) {
+    let s = Number(svg.closest(".rec").dataset.seed) * 2654435761 >>> 0;
+    const rnd = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+    const finder = (x, y) => {
+      for (const [ox, oy] of [[0, 0], [N - 7, 0], [0, N - 7]]) {
+        const dx = x - ox, dy = y - oy;
+        if (dx >= -1 && dx <= 7 && dy >= -1 && dy <= 7) {
+          if (dx < 0 || dx > 6 || dy < 0 || dy > 6) return 0;
+          const ring = Math.max(Math.abs(dx - 3), Math.abs(dy - 3));
+          return ring === 2 ? 0 : 1;
+        }
+      }
+      return null;
+    };
+    let d = "";
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const f = finder(x, y);
+      if (f === null ? rnd() < .48 : f) d += `M${x} ${y}h1v1h-1z`;
+    }
+    svg.setAttribute("viewBox", `0 0 ${N} ${N}`);
+    svg.setAttribute("shape-rendering", "crispEdges");
+    svg.innerHTML = `<path d="${d}" fill="#341443"/>`;
+  }
+</script>
+</body>
+</html>

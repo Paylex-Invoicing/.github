@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Paylex — diagrama de la plataforma</title>
+<style>
+  @font-face { font-family: Poppins; font-weight: 400; src: url(fonts/poppins-latin-400-normal.woff2) format("woff2"); }
+  @font-face { font-family: Poppins; font-weight: 500; src: url(fonts/poppins-latin-500-normal.woff2) format("woff2"); }
+  @font-face { font-family: Poppins; font-weight: 600; src: url(fonts/poppins-latin-600-normal.woff2) format("woff2"); }
+
+  /* Tema claro (por defecto). El oscuro se activa con ?theme=dark */
+  :root {
+    --node-bg: #FFFFFF;
+    --node-border: #E4DDE9;
+    --node-shadow: 0 1px 2px rgba(52,20,67,.05), 0 6px 16px rgba(52,20,67,.05);
+    --title: #341443;
+    --role: #4B3759;
+    --tech: #7B6D86;
+    --line: #B5A9BF;
+    --api-border: transparent;
+  }
+  :root.dark {
+    --node-bg: rgba(255,255,255,.045);
+    --node-border: rgba(255,255,255,.15);
+    --node-shadow: none;
+    --title: #F3EFF6;
+    --role: #D2C9D9;
+    --tech: #9C92A6;
+    --line: rgba(255,255,255,.34);
+    --api-border: rgba(255,255,255,.2);
+  }
+
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1000px; height: 364px; background: transparent; }
+  body { position: relative; font-family: Poppins, sans-serif; -webkit-font-smoothing: antialiased; }
+
+  .node {
+    position: absolute; width: 290px; height: 100px; padding: 0 22px;
+    display: flex; flex-direction: column; justify-content: center;
+    border-radius: 14px; background: var(--node-bg); border: 1px solid var(--node-border); box-shadow: var(--node-shadow);
+  }
+  .node .title { font-size: 17px; font-weight: 600; color: var(--title); letter-spacing: -.005em; }
+  .node .role  { margin-top: 3px; font-size: 13.5px; font-weight: 500; color: var(--role); }
+  .node .tech  { margin-top: 2px; font-size: 12.5px; font-weight: 400; color: var(--tech); }
+
+  .l { left: 0; }      .r { left: 710px; }
+  .row1 { top: 8px; }  .row2 { top: 124px; }  .row3 { top: 240px; }
+
+  .api {
+    position: absolute; left: 365px; top: 8px; width: 270px; height: 332px; padding: 26px 24px;
+    border-radius: 16px; color: #fff;
+    background: linear-gradient(150deg, #341443 0%, #3D1A52 45%, #454A93 100%);
+    border: 1px solid var(--api-border);
+    box-shadow: 0 8px 18px rgba(52,20,67,.18);
+  }
+  .api .kicker { font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: #9FD6E6; }
+  .api .title { margin-top: 6px; font-size: 20px; font-weight: 600; letter-spacing: -.008em; }
+  .api .tech { margin-top: 3px; font-size: 13px; color: rgba(255,255,255,.7); }
+  .api ul { list-style: none; padding: 18px 0 0; margin-top: 20px; border-top: 1px solid rgba(255,255,255,.16); display: grid; gap: 13px; }
+  .api li { position: relative; padding-left: 18px; font-size: 14px; font-weight: 500; color: rgba(255,255,255,.92); }
+  .api li::before { content: ""; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: #72B4CB; }
+
+  svg.wires { position: absolute; left: 0; top: 0; width: 1000px; height: 348px; overflow: visible; }
+  svg.wires path { fill: none; stroke: var(--line); stroke-width: 1.5; }
+  svg.wires .head { fill: var(--line); stroke: none; }
+</style>
+<script>
+  if (new URLSearchParams(location.search).get("theme") === "dark") document.documentElement.classList.add("dark");
+</script>
+</head>
+<body>
+  <svg class="wires" viewBox="0 0 1000 348" aria-hidden="true">
+    <!-- clientes → API -->
+    <path d="M290 58H357"/><path class="head" d="M365 58l-9 -4.5v9z"/>
+    <path d="M290 174H357"/><path class="head" d="M365 174l-9 -4.5v9z"/>
+    <path d="M290 290H357"/><path class="head" d="M365 290l-9 -4.5v9z"/>
+    <!-- API → datos y AEAT -->
+    <path d="M635 58H702"/><path class="head" d="M710 58l-9 -4.5v9z"/>
+    <path d="M635 290H702"/><path class="head" d="M710 290l-9 -4.5v9z"/>
+  </svg>
+
+  <div class="node l row1">
+    <div class="title">paylex.es</div>
+    <div class="role">Web pública y blog</div>
+    <div class="tech">Astro · Cloudflare Workers</div>
+  </div>
+  <div class="node l row2">
+    <div class="title">app.paylex.es</div>
+    <div class="role">Panel de control</div>
+    <div class="tech">React 19 · TypeScript · Cloudflare Pages</div>
+  </div>
+  <div class="node l row3">
+    <div class="title">App móvil</div>
+    <div class="role">En desarrollo</div>
+    <div class="tech">Expo · React Native</div>
+  </div>
+
+  <div class="api">
+    <div class="kicker">API</div>
+    <div class="title">api.paylex.es</div>
+    <div class="tech">Spring Boot 3.5 · Java 21</div>
+    <ul>
+      <li>Facturación y numeración</li>
+      <li>Registros Veri*Factu</li>
+      <li>Organizaciones y permisos</li>
+      <li>Acceso y segundo factor</li>
+    </ul>
+  </div>
+
+  <div class="node r row1">
+    <div class="title">PostgreSQL 16</div>
+    <div class="role">Datos separados por organización</div>
+    <div class="tech">Migraciones con Liquibase</div>
+  </div>
+  <div class="node r row3">
+    <div class="title">AEAT</div>
+    <div class="role">Servicio web Veri*Factu</div>
+    <div class="tech">Envío de registros de facturación</div>
+  </div>
+</body>
+</html>
